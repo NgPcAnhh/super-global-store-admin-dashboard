@@ -20,6 +20,9 @@
     <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <!-- Data parsing & filtering libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crossfilter2/1.5.4/crossfilter.min.js"></script>
     <!-- Styles -->
     <link rel="stylesheet" href="style.css">
 </head>
@@ -28,26 +31,30 @@
     <div class="layout">
         <!-- Sidebar -->
         <aside class="sidebar sidebar-collapsed" id="sidebar">
-            <div class="logo">
-                <img src="assets/f88.jpg" alt="F88" class="logo-image">
+            <div class="logo" id="logo-home" style="cursor: pointer;">
+                <img src="assets/shopify.png" alt="Shopify" class="logo-image">
             </div>
 
             <nav class="nav-menu">
-                <button class="nav-item active" data-tab="tab-realtime">
-                    <i class="ph-fill ph-chart-line-up"></i>
-                    <span>Real-time</span>
+                <button class="nav-item active" data-tab="tab-tongquan">
+                    <i class="ph-fill ph-gauge"></i>
+                    <span>Tổng quan</span>
+                </button>
+                <button class="nav-item" data-tab="tab-realtime">
+                    <i class="ph-fill ph-package"></i>
+                    <span>Sản phẩm</span>
                 </button>
                 <button class="nav-item" data-tab="tab-hieuqua">
-                    <i class="ph-fill ph-chart-bar"></i>
-                    <span>Hiệu quả<br>kinh doanh</span>
+                    <i class="ph-fill ph-users-three"></i>
+                    <span>Khách hàng</span>
                 </button>
                 <button class="nav-item" data-tab="tab-ruiro">
-                    <i class="ph-fill ph-shield-check"></i>
-                    <span>Quản trị<br>rủi ro</span>
+                    <i class="ph-fill ph-globe"></i>
+                    <span>Thị trường</span>
                 </button>
                 <button class="nav-item" data-tab="tab-chandung">
-                    <i class="ph-fill ph-user-focus"></i>
-                    <span>Chân dung<br>khách hàng</span>
+                    <i class="ph-fill ph-briefcase"></i>
+                    <span>Kinh doanh &<br>vận hành</span>
                 </button>
             </nav>
             <div class="sidebar-footer">
@@ -61,858 +68,809 @@
         </aside>
         <!-- Main Content -->
         <main class="main-content">
+            <!-- Mobile Menu Toggle -->
+            <button id="mobileMenuBtn" class="mobile-menu-btn" title="Menu">
+                <i class="ph ph-list"></i>
+            </button>
 
-            <!-- Tab 1: Real-time -->
-            <div id="tab-realtime" class="tab-pane active">
+            <!-- Tab 0: Tổng quan -->
+            <div id="tab-tongquan" class="tab-pane active">
                 <header class="tab-header flex-between">
-                    <h1>Dashboard Real-time Campaign XKLD</h1>
-                    <div class="header-filters">
+                    <div>
+                        <h1>Tổng quan Dự án & Phân tích Chiến lược</h1>
+                        <p class="subtitle">Data Analyst: Nguyễn Phúc Anh</p>
+                        <p class="subtitle">Gmail: phucanhnguyen0408@gmail.com</p>
+                    </div>
+                </header>
+
+                <div class="tab-body overview-container">
+                    <div class="overview-grid">
+                        <!-- Phân tích Section -->
+                        <div class="analysis-section">
+                            <div class="card analysis-card">
+                                <div class="card-title"><i class="ph-fill ph-users-three"></i> 1. Dashboard Audience
+                                    (Đối tượng sử dụng)</div>
+                                <div class="analysis-content">
+                                    <div class="audience-group">
+                                        <div class="audience-item">
+                                            <span class="priority-badge p1">Ưu tiên 1</span>
+                                            <strong>Ban điều hành & Giám đốc kinh doanh (C-level):</strong>
+                                            <p>Cần cái nhìn tổng thể về hiệu suất kinh doanh (Doanh thu, Lợi nhuận, ROI)
+                                                trên phạm vi toàn cầu để đưa ra các quyết định chiến lược và phân bổ
+                                                nguồn vốn.</p>
+                                        </div>
+                                        <div class="audience-item">
+                                            <span class="priority-badge p2">Ưu tiên 2</span>
+                                            <strong>Quản lý Vận hành & Logistics:</strong>
+                                            <p>Theo dõi chi phí vận chuyển, số lượng hàng tồn kho và thời gian xử lý đơn
+                                                hàng để tối ưu hóa chuỗi cung ứng và giảm thiểu rủi ro vận hành.</p>
+                                        </div>
+                                        <div class="audience-item">
+                                            <span class="priority-badge p3">Ưu tiên 3</span>
+                                            <strong>Đội ngũ Marketing & Quản lý Sản phẩm:</strong>
+                                            <p>Phân tích Customer Segment và Product Category để hiểu rõ hành vi khách
+                                                hàng, hiệu quả chiết khấu và danh mục sản phẩm chủ lực.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="card analysis-card">
+                                <div class="card-title"><i class="ph-fill ph-briefcase"></i> 2. Ý nghĩa kinh doanh &
+                                    Insight chiến lược</div>
+                                <div class="analysis-content">
+                                    <ul class="insight-list">
+                                        <li><strong>Tối ưu hóa lợi nhuận:</strong> Phân tích mối quan hệ giữa Discount
+                                            và Profit. Xác định ngưỡng chiết khấu tối ưu để tăng doanh số mà không gây
+                                            tổn hại đến biên lợi nhuận.</li>
+                                        <li><strong>Hiệu quả Vận hành:</strong> Theo dõi Shipping Cost và Returns theo
+                                            từng Region/Market. Insight về các thị trường có chi phí vận hành cao hoặc
+                                            tỷ lệ hoàn hàng bất thường để cải thiện logistics.</li>
+                                        <li><strong>Tăng trưởng doanh thu:</strong> Xác định các Customer Segment tiềm
+                                            năng và các "Product Star" (Sản phẩm có Sales và Quantity cao) để tập trung
+                                            chiến dịch Marketing.</li>
+                                        <li><strong>Quản trị rủi ro:</strong> Theo dõi Order Priority và thời gian giao
+                                            hàng (Ship Date vs Order Date) để đảm bảo chất lượng dịch vụ và uy tín
+                                            thương hiệu.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Menu Section -->
+                        <div class="menu-section">
+                            <div class="menu-header">Truy cập Dashboard</div>
+                            <div class="menu-grid">
+                                <div class="menu-card nav-link" data-tab="tab-realtime">
+                                    <div class="menu-icon bg-green-light"><i class="ph-fill ph-package"></i></div>
+                                    <div class="menu-info">
+                                        <h3>Phân tích Sản phẩm</h3>
+                                        <p>Theo dõi hiệu suất sản phẩm và chiến dịch XKLD theo thời gian thực.</p>
+                                    </div>
+                                    <i class="ph ph-caret-right menu-arrow"></i>
+                                </div>
+                                <div class="menu-card nav-link" data-tab="tab-hieuqua">
+                                    <div class="menu-icon bg-orange-light"><i class="ph-fill ph-users-three"></i></div>
+                                    <div class="menu-info">
+                                        <h3>Hiệu quả Khách hàng</h3>
+                                        <p>Phân tích doanh thu, chi phí và lợi nhuận từ góc độ khách hàng.</p>
+                                    </div>
+                                    <i class="ph ph-caret-right menu-arrow"></i>
+                                </div>
+                                <div class="menu-card nav-link" data-tab="tab-ruiro">
+                                    <div class="menu-icon bg-yellow-light"><i class="ph-fill ph-globe"></i></div>
+                                    <div class="menu-info">
+                                        <h3>Thị trường</h3>
+                                        <p>Đánh giá rủi ro, nợ xấu và biến động của các thị trường mục tiêu.</p>
+                                    </div>
+                                    <i class="ph ph-caret-right menu-arrow"></i>
+                                </div>
+                                <div class="menu-card nav-link" data-tab="tab-chandung">
+                                    <div class="menu-icon bg-green-light"><i class="ph-fill ph-briefcase"></i></div>
+                                    <div class="menu-info">
+                                        <h3>Kinh doanh & Vận hành</h3>
+                                        <p>Phân tích hành vi khách hàng và hiệu quả vận hành bộ máy.</p>
+                                    </div>
+                                    <i class="ph ph-caret-right menu-arrow"></i>
+                                </div>
+                            </div>
+
+                            <!-- Preview Pane -->
+                            <div class="menu-preview-container" id="menu-preview">
+                                <div class="preview-header">
+                                    <div class="preview-dots">
+                                        <span></span><span></span><span></span>
+                                    </div>
+                                    <div class="preview-title" id="preview-title">Dashboard Preview</div>
+                                </div>
+                                <div class="preview-content">
+                                    <div class="preview-placeholder" id="preview-placeholder">
+                                        <i class="ph ph-monitor"></i>
+                                        <p>Hover vào các mục để xem trước nội dung</p>
+                                    </div>
+                                    
+                                    <!-- Preview for Phân tích Sản phẩm -->
+                                    <div class="preview-item" data-preview="tab-realtime">
+                                        <img src="assets/sanpham.png" alt="Sản phẩm Preview">
+                                    </div>
+
+                                    <!-- Preview for Hiệu quả Khách hàng -->
+                                    <div class="preview-item" data-preview="tab-hieuqua">
+                                        <img src="assets/khachhang.png" alt="Khách hàng Preview">
+                                    </div>
+
+                                    <!-- Preview for Thị trường -->
+                                    <div class="preview-item" data-preview="tab-ruiro">
+                                        <img src="assets/thitruong.png" alt="Thị trường Preview">
+                                    </div>
+
+                                    <!-- Preview for Kinh doanh & Vận hành -->
+                                    <div class="preview-item" data-preview="tab-chandung">
+                                        <img src="assets/vanhanh.png" alt="Vận hành Preview">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 1: Phân tích Sản phẩm (SaaS Style) -->
+            <div id="tab-realtime" class="tab-pane">
+                <header class="tab-header sticky-header flex-between">
+                    <div>
+                        <h1>Dashboard Phân tích Sản phẩm</h1>
+                        <p class="subtitle">Dữ liệu từ Global Superstore</p>
+                    </div>
+                    <!-- Hàng 0: Global Filter Bar -->
+                    <div class="header-filters product-filters">
+                        <!-- Date range filters -->
                         <div class="filter-group">
-                            <label>Từ ngày</label>
-                            <input type="date" value="2025-05-01">
+                            <label>Năm</label>
+                            <select id="prod-filter-year">
+                                <option value="All">Tất cả</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-group">
+                            <label>Tháng</label>
+                            <select id="prod-filter-month">
+                                <option value="All">Tất cả</option>
+                            </select>
+                        </div>
+                        <!-- Market multi-select -->
+                        <div class="filter-group dropdown-multi" id="prod-market-container">
+                            <label>Thị trường</label>
+                            <div class="dropdown-multi-trigger" id="prod-market-trigger">
+                                <span class="selected-text" id="prod-market-selected-text">Tất cả</span>
+                                <i class="ph ph-caret-down"></i>
+                            </div>
+                            <div class="dropdown-multi-content" id="prod-market-content">
+                                <!-- Options populated by JS -->
+                            </div>
                         </div>
                         <div class="filter-group">
-                            <label>Đến ngày</label>
-                            <input type="date" value="2025-05-19">
+                            <label>Danh mục</label>
+                            <select id="prod-filter-category">
+                                <option value="All">Tất cả</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label>Trả hàng</label>
+                            <select id="prod-filter-return">
+                                <option value="All">Tất cả</option>
+                                <option value="Yes">Đã trả</option>
+                                <option value="No">Chưa trả</option>
+                            </select>
                         </div>
                     </div>
                 </header>
-                <div class="tab-body rt-grid">
-                    <!-- Top Metrics -->
-                    <div class="rt-metrics">
-                        <div class="metric-card">
-                            <div class="metric-icon bg-green-light"><i class="ph-fill ph-file-text"></i></div>
-                            <div class="metric-info">
-                                <div class="metric-title">Số hợp đồng chấp thuận</div>
-                                <div class="metric-value">2.458</div>
-                                <div class="metric-trend text-green"><i class="ph-bold ph-caret-up"></i> 18,7% <span
-                                        class="trend-sub">vs cùng kỳ 18/05</span></div>
-                            </div>
-                        </div>
-                        <div class="metric-card">
-                            <div class="metric-icon bg-orange-light"><i class="ph-fill ph-x-circle"></i></div>
-                            <div class="metric-info">
-                                <div class="metric-title">Tỷ lệ từ chối</div>
-                                <div class="metric-value">12,35%</div>
-                                <div class="metric-trend text-red"><i class="ph-bold ph-caret-up"></i> 1,24 điểm % <span
-                                        class="trend-sub">vs cùng kỳ 18/05</span></div>
-                            </div>
-                        </div>
-                        <div class="metric-card">
-                            <div class="metric-icon bg-yellow-light"><i class="ph-fill ph-chart-line-up"></i></div>
-                            <div class="metric-info">
-                                <div class="metric-title">Biên lợi nhuận</div>
-                                <div class="metric-value">17,62%</div>
-                                <div class="metric-trend text-green"><i class="ph-bold ph-caret-up"></i> 2,18 điểm %
-                                    <span class="trend-sub">vs cùng kỳ 18/05</span></div>
-                            </div>
-                        </div>
-                        <div class="metric-card">
-                            <div class="metric-icon bg-green-light"><i class="ph-fill ph-wallet"></i></div>
-                            <div class="metric-info">
-                                <div class="metric-title">Tổng thu</div>
-                                <div class="metric-value">34,68 <span class="unit">tỷ VND</span></div>
-                                <div class="metric-trend text-green"><i class="ph-bold ph-caret-up"></i> 21,3% <span
-                                        class="trend-sub">vs cùng kỳ 18/05</span></div>
-                            </div>
-                        </div>
-                        <div class="metric-card">
-                            <div class="metric-icon bg-orange-light"><i class="ph-fill ph-coins"></i></div>
-                            <div class="metric-info">
-                                <div class="metric-title">Tổng chi</div>
-                                <div class="metric-value">18,24 <span class="unit">tỷ VND</span></div>
-                                <div class="metric-trend text-red"><i class="ph-bold ph-caret-up"></i> 12,6% <span
-                                        class="trend-sub">vs cùng kỳ 18/05</span></div>
-                            </div>
-                        </div>
-                        <div class="metric-card">
-                            <div class="metric-icon bg-yellow-light"><i class="ph-fill ph-clock"></i></div>
-                            <div class="metric-info">
-                                <div class="metric-title">Tỷ lệ trễ chậm</div>
-                                <div class="metric-value">4,58%</div>
-                                <div class="metric-trend text-red"><i class="ph-bold ph-caret-up"></i> 0,63 điểm % <span
-                                        class="trend-sub">vs cùng kỳ 18/05</span></div>
-                            </div>
-                        </div>
-                        <div class="metric-card">
-                            <div class="metric-icon bg-green-light"><i class="ph-fill ph-shield-check"></i></div>
-                            <div class="metric-info">
-                                <div class="metric-title">Tỷ lệ nợ xấu</div>
-                                <div class="metric-value">2,31%</div>
-                                <div class="metric-trend text-green"><i class="ph-bold ph-caret-down"></i> 0,32 điểm %
-                                    <span class="trend-sub">vs cùng kỳ 18/05</span></div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- Main Grid -->
-                    <div class="rt-main-content">
-                        <!-- Left Col: Map -->
-                        <div class="card map-container">
-                            <div class="card-title">Phân bổ theo khu vực</div>
-                            <div id="vietnam-map" style="width: 100%;"></div>
-                            <div class="map-legend">
-                                <div class="legend-title">Tỷ lệ nợ xấu</div>
-                                <div class="legend-item"><span class="color-box" style="background:#ef4444"></span> ≥ 4%</div>
-                                <div class="legend-item"><span class="color-box" style="background:#f97316"></span> 2% - 4%</div>
-                                <div class="legend-item"><span class="color-box" style="background:#fcd34d"></span> 1% - 2%</div>
-                                <div class="legend-item"><span class="color-box" style="background:#10b981"></span> 0.5% - 1%</div>
-                                <div class="legend-item"><span class="color-box" style="background:#059669"></span> < 0.5%</div>
-                                <div class="legend-item"><span class="color-box" style="background:#e5e7eb"></span> Không dữ liệu</div>
-                            </div>
-                            </div>
-                            <!-- Right Area -->
-                            <div class="rt-right-area">
-                                <!-- Top: 3 Doughnuts -->
-                                <div class="rt-doughnuts-row">
-                                    <div class="card">
-                                        <div class="card-title">Loại hình khoản vay</div>
-                                        <div class="chart-container"><canvas id="chart-loaihinh"></canvas></div>
-                                    </div>
-                                    <div class="card">
-                                        <div class="card-title">Tình trạng nợ</div>
-                                        <div class="chart-container"><canvas id="chart-tinhtrang"></canvas></div>
-                                    </div>
-                                    <div class="card">
-                                        <div class="card-title">Sử dụng dịch vụ</div>
-                                        <div class="chart-container"><canvas id="chart-dichvu"></canvas></div>
-                                    </div>
-                                </div>
-                                
-                                <!-- Bottom: Charts & Events -->
-                                <div class="rt-middle-row">
-                                    <!-- Left Column: Stacked Charts (50% area) -->
-                                    <div class="middle-left-col">
-                                        <div class="card line-chart-card">
-                                            <div class="card-title">Doanh thu theo thời gian (Real-time)</div>
-                                            <div class="chart-container" id="chart-doanhthu"></div>
-                                        </div>
-                                        <div class="card bar-chart-card">
-                                            <div class="card-title">Phân bổ theo mức khoản vay</div>
-                                            <div class="chart-container"><canvas id="chart-mucvay"></canvas></div>
-                                        </div>
-                                    </div>
 
-                                    <!-- Right Column: Full Height Events -->
-                                    <div class="card events-card">
-                                        <div class="card-title flex-between">Live Events <a href="#"
-                                                class="text-link">Xem tất cả</a></div>
-                                        <ul class="event-list">
-                                            <li class="event-item">
-                                                <div class="event-time">11:15:22</div>
-                                                <div class="event-icon text-green"><i class="ph-fill ph-check-circle"></i></div>
-                                                <div class="event-detail">
-                                                    <div class="event-name">Giải ngân thành công</div>
-                                                    <div class="event-loc">Thanh Hóa</div>
-                                                </div>
-                                                <div class="event-status bg-green-light text-green">Xong</div>
-                                            </li>
-                                            <li class="event-item">
-                                                <div class="event-time">11:14:45</div>
-                                                <div class="event-icon text-orange"><i class="ph-fill ph-clock"></i></div>
-                                                <div class="event-detail">
-                                                    <div class="event-name">Hồ sơ chờ đối soát</div>
-                                                    <div class="event-loc">Nghệ An</div>
-                                                </div>
-                                                <div class="event-status bg-orange-light text-orange">Chờ</div>
-                                            </li>
-                                            <li class="event-item">
-                                                <div class="event-time">11:13:10</div>
-                                                <div class="event-icon text-green"><i class="ph-fill ph-plus-circle"></i></div>
-                                                <div class="event-detail">
-                                                    <div class="event-name">Hợp đồng mới #8821</div>
-                                                    <div class="event-loc">Hà Tĩnh</div>
-                                                </div>
-                                                <div class="event-status bg-green-light text-green">Mới</div>
-                                            </li>
-                                            <li class="event-item">
-                                                <div class="event-time">11:12:05</div>
-                                                <div class="event-icon text-red"><i class="ph-fill ph-warning"></i></div>
-                                                <div class="event-detail">
-                                                    <div class="event-name">Nợ xấu nhóm 3</div>
-                                                    <div class="event-loc">Thanh Hóa</div>
-                                                </div>
-                                                <div class="event-status bg-red-light text-red">Cảnh báo</div>
-                                            </li>
-                                            <li class="event-item">
-                                                <div class="event-time">11:10:30</div>
-                                                <div class="event-icon text-green"><i class="ph-fill ph-check-circle"></i></div>
-                                                <div class="event-detail">
-                                                    <div class="event-name">Tất toán khoản vay</div>
-                                                    <div class="event-loc">Vinh - Nghệ An</div>
-                                                </div>
-                                                <div class="event-status bg-green-light text-green">Tất toán</div>
-                                            </li>
-                                            <li class="event-item">
-                                                <div class="event-time">11:08:12</div>
-                                                <div class="event-icon text-warning"><i class="ph-fill ph-clock-counter-clockwise"></i></div>
-                                                <div class="event-detail">
-                                                    <div class="event-name">Cảnh báo trễ 3 ngày</div>
-                                                    <div class="event-loc">Hà Tĩnh</div>
-                                                </div>
-                                                <div class="event-status bg-yellow-light text-warning">Trễ</div>
-                                            </li>
-                                            <li class="event-item">
-                                                <div class="event-time">11:06:50</div>
-                                                <div class="event-icon text-green"><i class="ph-fill ph-check-circle"></i></div>
-                                                <div class="event-detail">
-                                                    <div class="event-name">Duyệt hồ sơ vay #9012</div>
-                                                    <div class="event-loc">Thanh Hóa - Sầm Sơn</div>
-                                                </div>
-                                                <div class="event-status bg-green-light text-green">Duyệt</div>
-                                            </li>
-                                            <li class="event-item">
-                                                <div class="event-time">11:05:44</div>
-                                                <div class="event-icon text-green"><i class="ph-fill ph-check-circle"></i></div>
-                                                <div class="event-detail">
-                                                    <div class="event-name">Hợp đồng được duyệt</div>
-                                                    <div class="event-loc">TP.HCM</div>
-                                                </div>
-                                                <div class="event-status bg-green-light text-green">Duyệt</div>
-                                            </li>
-                                            <li class="event-item">
-                                                <div class="event-time">11:04:18</div>
-                                                <div class="event-icon text-orange"><i class="ph-fill ph-info"></i></div>
-                                                <div class="event-detail">
-                                                    <div class="event-name">Bổ sung CMND/CCCD</div>
-                                                    <div class="event-loc">Nghệ An - Quỳ Hợp</div>
-                                                </div>
-                                                <div class="event-status bg-orange-light text-orange">Bổ sung</div>
-                                            </li>
-                                            <li class="event-item">
-                                                <div class="event-time">11:02:15</div>
-                                                <div class="event-icon text-green"><i class="ph-fill ph-user-plus"></i></div>
-                                                <div class="event-detail">
-                                                    <div class="event-name">Khách hàng cài App</div>
-                                                    <div class="event-loc">Đà Nẵng</div>
-                                                </div>
-                                                <div class="event-status bg-green-light text-green">App</div>
-                                            </li>
-                                            <li class="event-item">
-                                                <div class="event-time">11:01:40</div>
-                                                <div class="event-icon text-green"><i class="ph-fill ph-check-circle"></i></div>
-                                                <div class="event-detail">
-                                                    <div class="event-name">Thu nợ định kỳ</div>
-                                                    <div class="event-loc">Hà Tĩnh - Kỳ Anh</div>
-                                                </div>
-                                                <div class="event-status bg-green-light text-green">Đã thu</div>
-                                            </li>
-                                            <li class="event-item">
-                                                <div class="event-time">11:00:00</div>
-                                                <div class="event-icon text-orange"><i class="ph-fill ph-info"></i></div>
-                                                <div class="event-detail">
-                                                    <div class="event-name">Yêu cầu bổ sung ảnh</div>
-                                                    <div class="event-loc">Hà Nội</div>
-                                                </div>
-                                                <div class="event-status bg-orange-light text-orange">Bổ sung</div>
-                                            </li>
-                                            <li class="event-item">
-                                                <div class="event-time">10:58:30</div>
-                                                <div class="event-icon text-green"><i class="ph-fill ph-check-circle"></i></div>
-                                                <div class="event-detail">
-                                                    <div class="event-name">Giải ngân 50tr</div>
-                                                    <div class="event-loc">Thanh Hóa</div>
-                                                </div>
-                                                <div class="event-status bg-green-light text-green">Xong</div>
-                                            </li>
-                                            <li class="event-item">
-                                                <div class="event-time">10:57:12</div>
-                                                <div class="event-icon text-red"><i class="ph-fill ph-warning-circle"></i></div>
-                                                <div class="event-detail">
-                                                    <div class="event-name">Cảnh báo nợ xấu (Mới)</div>
-                                                    <div class="event-loc">Nghệ An - Diễn Châu</div>
-                                                </div>
-                                                <div class="event-status bg-red-light text-red">Chú ý</div>
-                                            </li>
-                                            <li class="event-item">
-                                                <div class="event-time">10:55:12</div>
-                                                <div class="event-icon text-green"><i class="ph-fill ph-check-circle"></i></div>
-                                                <div class="event-detail">
-                                                    <div class="event-name">Giải ngân 120tr</div>
-                                                    <div class="event-loc">Nghệ An</div>
-                                                </div>
-                                                <div class="event-status bg-green-light text-green">Xong</div>
-                                            </li>
-                                            <li class="event-item">
-                                                <div class="event-time">10:54:05</div>
-                                                <div class="event-icon text-green"><i class="ph-fill ph-users-three"></i></div>
-                                                <div class="event-detail">
-                                                    <div class="event-name">Khách hàng vay lại</div>
-                                                    <div class="event-loc">Hà Tĩnh - Cẩm Xuyên</div>
-                                                </div>
-                                                <div class="event-status bg-green-light text-green">Vay lại</div>
-                                            </li>
-                                            <li class="event-item">
-                                                <div class="event-time">10:52:18</div>
-                                                <div class="event-icon text-green"><i class="ph-fill ph-check-circle"></i></div>
-                                                <div class="event-detail">
-                                                    <div class="event-name">Tất toán 15tr</div>
-                                                    <div class="event-loc">Hà Tĩnh</div>
-                                                </div>
-                                                <div class="event-status bg-green-light text-green">Tất toán</div>
-                                            </li>
-                                            <li class="event-item">
-                                                <div class="event-time">10:51:00</div>
-                                                <div class="event-icon text-green"><i class="ph-fill ph-thumbs-up"></i></div>
-                                                <div class="event-detail">
-                                                    <div class="event-name">Đánh giá 5 sao</div>
-                                                    <div class="event-loc">Nghệ An - Quỳ Châu</div>
-                                                </div>
-                                                <div class="event-status bg-green-light text-green">Feedback</div>
-                                            </li>
-                                            <li class="event-item">
-                                                <div class="event-time">10:50:22</div>
-                                                <div class="event-icon text-orange"><i class="ph-fill ph-phone-call"></i></div>
-                                                <div class="event-detail">
-                                                    <div class="event-name">Hẹn gọi lại sau 2h</div>
-                                                    <div class="event-loc">Thanh Hóa - Nga Sơn</div>
-                                                </div>
-                                                <div class="event-status bg-orange-light text-orange">Telesale</div>
-                                            </li>
-                                            <li class="event-item">
-                                                <div class="event-time">10:48:15</div>
-                                                <div class="event-icon text-green"><i class="ph-fill ph-check-square"></i></div>
-                                                <div class="event-detail">
-                                                    <div class="event-name">Hoàn tất thủ tục</div>
-                                                    <div class="event-loc">Hà Tĩnh - Can Lộc</div>
-                                                </div>
-                                                <div class="event-status bg-green-light text-green">Hoàn tất</div>
-                                            </li>
-                                        </ul>
-                                    </div>
-                                </div>
+                <div class="tab-body product-analytics-container">
+                    <!-- Hàng 1: Các Thẻ KPI Cốt Lõi -->
+                    <div class="product-metrics-row">
+                        <div class="metric-card">
+                            <div class="metric-icon bg-blue-light"><i class="ph-fill ph-money"></i></div>
+                            <div class="metric-info">
+                                <div class="metric-title">Tổng Doanh Thu</div>
+                                <div class="metric-value" id="prod-kpi-revenue">$0</div>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon bg-emerald-light"><i class="ph-fill ph-trend-up"></i></div>
+                            <div class="metric-info">
+                                <div class="metric-title">Tổng Lợi Nhuận</div>
+                                <div class="metric-value" id="prod-kpi-profit">$0</div>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon bg-purple-light"><i class="ph-fill ph-percent"></i></div>
+                            <div class="metric-info">
+                                <div class="metric-title">Biên Lợi Nhuận</div>
+                                <div class="metric-value" id="prod-kpi-margin">0%</div>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon bg-rose-light"><i class="ph-fill ph-arrow-u-up-left"></i></div>
+                            <div class="metric-info">
+                                <div class="metric-title">Tỷ lệ Trả Hàng</div>
+                                <div class="metric-value" id="prod-kpi-return">0%</div>
+                            </div>
+                        </div>
+                        <div class="metric-card">
+                            <div class="metric-icon bg-orange-light"><i class="ph-fill ph-ticket"></i></div>
+                            <div class="metric-info">
+                                <div class="metric-title">Mức Giảm Giá TB</div>
+                                <div class="metric-value" id="prod-kpi-discount">0%</div>
                             </div>
                         </div>
                     </div>
-                </div>
-                <!-- Tab 2: Hiệu quả kinh doanh -->
-                <div id="tab-hieuqua" class="tab-pane">
-                    <header class="tab-header flex-between">
-                        <h1>Hiệu quả kinh doanh chiến dịch XKLD</h1>
-                        <div class="header-filters">
-                            <div class="filter-group">
-                                <label>Từ ngày</label>
-                                <input type="date" value="2025-05-01">
-                            </div>
-                            <div class="filter-group">
-                                <label>Đến ngày</label>
-                                <input type="date" value="2025-05-19">
-                            </div>
-                        </div>
-                    </header>
-                    <div class="tab-body rt-grid">
-                        <!-- Top metrics Row 1 -->
-                        <div class="rt-metrics">
-                            <div class="metric-card">
-                                <div class="metric-icon bg-green-light"><i class="ph-fill ph-coins"></i></div>
-                                <div class="metric-info">
-                                    <div class="metric-title">Doanh thu</div>
-                                    <div class="metric-value">34,68 <span class="unit">tỷ VND</span></div>
-                                    <div class="metric-trend text-green"><i class="ph-bold ph-caret-up"></i> 21,3% <span
-                                            class="trend-sub">vs cùng kỳ 18/05</span></div>
-                                </div>
-                            </div>
-                            <div class="metric-card">
-                                <div class="metric-icon bg-orange-light"><i class="ph-fill ph-money"></i></div>
-                                <div class="metric-info">
-                                    <div class="metric-title">Chi phí</div>
-                                    <div class="metric-value">17,83 <span class="unit">tỷ VND</span></div>
-                                    <div class="metric-trend text-red"><i class="ph-bold ph-caret-up"></i> 12,6% <span
-                                            class="trend-sub">vs cùng kỳ 18/05</span></div>
-                                </div>
-                            </div>
-                            <div class="metric-card">
-                                <div class="metric-icon bg-green-light"><i class="ph-fill ph-piggy-bank"></i></div>
-                                <div class="metric-info">
-                                    <div class="metric-title">Lợi nhuận</div>
-                                    <div class="metric-value">6,85 <span class="unit">tỷ VND</span></div>
-                                    <div class="metric-trend text-green"><i class="ph-bold ph-caret-up"></i> 19,6% <span
-                                            class="trend-sub">vs cùng kỳ 18/05</span></div>
-                                </div>
-                            </div>
-                            <div class="metric-card">
-                                <div class="metric-icon bg-yellow-light"><i class="ph-fill ph-medal"></i></div>
-                                <div class="metric-info">
-                                    <div class="metric-title">ROI</div>
-                                    <div class="metric-value">132,6%</div>
-                                    <div class="metric-trend text-green"><i class="ph-bold ph-caret-up"></i> 16,5 điểm %
-                                        <span class="trend-sub">vs cùng kỳ 18/05</span></div>
-                                </div>
-                            </div>
-                            <div class="metric-card">
-                                <div class="metric-icon bg-green-light"><i class="ph-fill ph-file-text"></i></div>
-                                <div class="metric-info">
-                                    <div class="metric-title">Doanh thu TB / Hợp đồng</div>
-                                    <div class="metric-value">17,82 <span class="unit">triệu VND</span></div>
-                                    <div class="metric-trend text-green"><i class="ph-bold ph-caret-up"></i> 8,7% <span
-                                            class="trend-sub">vs cùng kỳ 18/05</span></div>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- Secondary Metrics Row 2 -->
-                        <div class="secondary-metrics">
-                            <div class="s-metric">
-                                <div class="s-title">EBIT</div>
-                                <div class="s-value">6,85 <span class="unit">tỷ VND</span></div>
-                                <div class="s-trend text-green"><i class="ph-bold ph-caret-up"></i> 19,6%</div>
-                            </div>
-                            <div class="s-metric">
-                                <div class="s-title">Biên EBIT</div>
-                                <div class="s-value">19,7%</div>
-                                <div class="s-trend text-green"><i class="ph-bold ph-caret-up"></i> 3,04%</div>
-                            </div>
-                            <div class="s-metric">
-                                <div class="s-title">Chi phí cố định</div>
-                                <div class="s-value">5,21 <span class="unit">tỷ VND</span></div>
-                                <div class="s-sub">29,2%</div>
-                            </div>
-                            <div class="s-metric">
-                                <div class="s-title">Chi phí biến đổi</div>
-                                <div class="s-value">12,62 <span class="unit">tỷ VND</span></div>
-                                <div class="s-sub">70,8%</div>
-                            </div>
-                            <div class="s-metric">
-                                <div class="s-title">Biên lợi nhuận</div>
-                                <div class="s-value">19,7%</div>
-                                <div class="s-trend text-green"><i class="ph-bold ph-caret-up"></i> 3,04%</div>
-                            </div>
-                            <div class="s-metric">
-                                <div class="s-title">Tăng trưởng LN</div>
-                                <div class="s-trend text-green"><i class="ph-bold ph-caret-up"></i> 19,6%</div>
-                            </div>
-                            <div class="s-metric">
-                                <div class="s-title">Lợi nhuận / Chi phí</div>
-                                <div class="s-value">0,38 <span class="unit">lần</span></div>
-                            </div>
-                            <div class="s-metric">
-                                <div class="s-title">Vốn đầu tư</div>
-                                <div class="s-value">5,18 <span class="unit">tỷ VND</span></div>
-                            </div>
-                            <div class="s-metric">
-                                <div class="s-title">Hợp đồng</div>
-                                <div class="s-value">1.946</div>
-                                <div class="s-trend text-green"><i class="ph-bold ph-caret-up"></i> 23,1%</div>
-                            </div>
-                            <div class="s-metric">
-                                <div class="s-title">TB / ngày</div>
-                                <div class="s-value">102,4 <span class="unit">triệu VND</span></div>
-                            </div>
-                        </div>
-                        <!-- Charts Grid -->
-                        <div class="hq-charts-grid">
-                            <div class="card">
-                                <div class="card-title">1. Phân bổ nguồn chi phí</div>
-                                <div class="chart-container"><canvas
-                                        id="hq-chart-chiphi"></canvas></div>
-                            </div>
-                            <div class="card">
-                                <div class="card-title">2. Doanh thu & lợi nhuận theo tháng</div>
-                                <div class="chart-container"><canvas
-                                        id="hq-chart-dtlnthang"></canvas></div>
-                            </div>
-                            <div class="card">
-                                <div class="card-title">3. Phân bổ các mức khoản vay</div>
-                                <div class="chart-container"><canvas
-                                        id="hq-chart-mucvay"></canvas></div>
-                            </div>
 
-                            <div class="card">
-                                <div class="card-title">4. Doanh thu trên mỗi hợp đồng theo tháng</div>
-                                <div class="chart-container"><canvas
-                                        id="hq-chart-dthdthang"></canvas></div>
-                            </div>
-                            <div class="card">
-                                <div class="card-title">5. Tăng trưởng số hợp đồng và doanh thu</div>
-                                <div class="chart-container"><canvas
-                                        id="hq-chart-tangtruong"></canvas></div>
-                            </div>
-                            <div class="card">
-                                <div class="card-title">6. Cấu trúc chi phí cố định / biến đổi</div>
-                                <div class="chart-container"><canvas
-                                        id="hq-chart-cautruc-cp"></canvas></div>
-                            </div>
+                    <!-- Hàng 2: Category & Sub-Category Overview -->
+                    <div class="product-grid-row row-2">
+                        <div class="card chart-card flex-65">
+                            <div class="card-title">Hiệu quả theo Nhóm Sản phẩm (Sales vs Margin)</div>
+                            <div class="chart-container" id="prod-chart-subcat"></div>
+                        </div>
+                        <div class="card chart-card flex-35">
+                            <div class="card-title">Cơ cấu Doanh thu theo Danh mục</div>
+                            <div class="chart-container" id="prod-chart-cat"></div>
+                        </div>
+                    </div>
 
-                            <div class="card">
-                                <div class="card-title">7. Cấu trúc EBIT (tỷ VND)</div>
-                                <div class="chart-container"><canvas id="hq-chart-ebit"></canvas>
+                    <!-- Hàng 3: Performance & Risk Matrix -->
+                    <div class="product-grid-row row-3">
+                        <div class="card chart-card flex-50">
+                            <div class="card-title flex-between">
+                                <span>Ma trận BCG: Doanh thu vs Lợi nhuận</span>
+                                <div class="toggle-group" id="prod-bcg-toggle-group">
+                                    <button class="toggle-btn active" data-type="product">Sản phẩm</button>
+                                    <button class="toggle-btn" data-type="subcat">Nhóm sản phẩm</button>
                                 </div>
                             </div>
-                            <div class="card">
-                                <div class="card-title">8. Top chi nhánh theo doanh thu</div>
-                                <div class="chart-container"><canvas
-                                        id="hq-chart-topdt"></canvas></div>
+                            <div class="chart-container" id="prod-chart-bcg"></div>
+                        </div>
+                        <div class="card chart-card flex-50">
+                            <div class="card-title flex-between">
+                                <span>Top Rủi ro Trả hàng</span>
+                                <div class="toggle-group" id="prod-return-risk-toggle-group">
+                                    <button class="toggle-btn active" data-type="subcat">Nhóm sản phẩm</button>
+                                    <button class="toggle-btn" data-type="product">Sản phẩm</button>
+                                </div>
                             </div>
-                            <div class="card">
-                                <div class="card-title flex-between">9. Top chi nhánh theo lợi nhuận <a href="#"
-                                        class="text-link">Xem tất cả chi nhánh ></a></div>
-                                <div class="chart-container"><canvas
-                                        id="hq-chart-topln"></canvas></div>
+                            <div class="chart-container" id="prod-chart-return-risk"></div>
+                        </div>
+                    </div>
+
+                    <!-- Hàng 4: Trends & Actionable Table -->
+                    <div class="product-grid-row row-4">
+                        <div class="card chart-card flex-50">
+                            <div class="card-title">Xu hướng Doanh thu theo Tháng</div>
+                            <div class="chart-container" id="prod-chart-trend"></div>
+                        </div>
+                        <div class="card table-card flex-50">
+                            <div class="card-title flex-between text-rose">
+                                <span><i class="ph-fill ph-warning-octagon"></i> Danh sách Sản phẩm "Đèn Đỏ"</span>
+                                <button class="expand-table-btn" title="Phóng to bảng"><i class="ph ph-arrows-out"></i></button>
+                            </div>
+                            <div class="table-container">
+                                <table class="action-table" id="prod-table-redlight">
+                                    <thead>
+                                        <tr>
+                                            <th>Sản phẩm</th>
+                                            <th>Danh mục</th>
+                                            <th>Doanh thu</th>
+                                            <th>Lợi nhuận</th>
+                                            <th>Giảm giá TB</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="prod-table-redlight-body"></tbody>
+                                </table>
                             </div>
                         </div>
                     </div>
                 </div>
-                <!-- Tab 3: Quản trị rủi ro -->
-                <div id="tab-ruiro" class="tab-pane">
-                    <header class="tab-header flex-between">
-                        <h1>Quản trị rủi ro chiến dịch XKLD</h1>
-                        <div class="header-filters">
-                            <div class="filter-group">
-                                <label>Từ ngày</label>
-                                <input type="date" value="2025-05-01">
-                            </div>
-                            <div class="filter-group">
-                                <label>Đến ngày</label>
-                                <input type="date" value="2025-05-19">
-                            </div>
-                        </div>
-                    </header>
-                    <div class="tab-body rt-grid">
-                        <!-- Top metrics -->
-                        <div class="rt-metrics">
-                            <div class="metric-card">
-                                <div class="metric-icon bg-red-light"><i class="ph-fill ph-warning"></i></div>
-                                <div class="metric-info">
-                                    <div class="metric-title">Nợ xấu 10+</div>
-                                    <div class="metric-value">8,6%</div>
-                                    <div class="metric-trend text-red"><i class="ph-bold ph-caret-up"></i> 1,2% <span
-                                            class="trend-sub">so với cùng kỳ</span></div>
-                                </div>
-                            </div>
-                            <div class="metric-card">
-                                <div class="metric-icon bg-orange-light"><i class="ph-fill ph-clock-circle"></i></div>
-                                <div class="metric-info">
-                                    <div class="metric-title">Nợ xấu 90+</div>
-                                    <div class="metric-value">4,2%</div>
-                                    <div class="metric-trend text-red"><i class="ph-bold ph-caret-up"></i> 0,7% <span
-                                            class="trend-sub">so với cùng kỳ</span></div>
-                                </div>
-                            </div>
-                            <div class="metric-card">
-                                <div class="metric-icon bg-yellow-light"><i class="ph-fill ph-calendar-blank"></i></div>
-                                <div class="metric-info">
-                                    <div class="metric-title">Nợ xấu 180+</div>
-                                    <div class="metric-value">2,6%</div>
-                                    <div class="metric-trend text-red"><i class="ph-bold ph-caret-up"></i> 0,4% <span
-                                            class="trend-sub">so với cùng kỳ</span></div>
-                                </div>
-                            </div>
-                            <div class="metric-card">
-                                <div class="metric-icon bg-yellow-light"><i class="ph-fill ph-calendar"></i></div>
-                                <div class="metric-info">
-                                    <div class="metric-title">Nợ xấu 360+</div>
-                                    <div class="metric-value">1,4%</div>
-                                    <div class="metric-trend text-green"><i class="ph-bold ph-caret-down"></i> 0,2%
-                                        <span class="trend-sub">so với cùng kỳ</span></div>
-                                </div>
-                            </div>
-                            <div class="metric-card">
-                                <div class="metric-icon bg-green-light"><i class="ph-fill ph-calendar-check"></i></div>
-                                <div class="metric-info">
-                                    <div class="metric-title">Nợ xấu >360</div>
-                                    <div class="metric-value">0,8%</div>
-                                    <div class="metric-trend text-green"><i class="ph-bold ph-caret-down"></i> 0,1%
-                                        <span class="trend-sub">so với cùng kỳ</span></div>
-                                </div>
-                            </div>
-                            <div class="metric-card">
-                                <div class="metric-icon bg-green-light"><i
-                                        class="ph-fill ph-currency-circle-dollar"></i></div>
-                                <div class="metric-info">
-                                    <div class="metric-title">Tỷ lệ thu hồi vốn</div>
-                                    <div class="metric-value">72,4%</div>
-                                    <div class="metric-trend text-green"><i class="ph-bold ph-caret-up"></i> 3,6% <span
-                                            class="trend-sub">so với cùng kỳ</span></div>
-                                </div>
-                            </div>
-                            <div class="metric-card">
-                                <div class="metric-icon bg-orange-light"><i class="ph-fill ph-trash"></i></div>
-                                <div class="metric-info">
-                                    <div class="metric-title">Tỷ lệ xóa nợ</div>
-                                    <div class="metric-value">1,9%</div>
-                                    <div class="metric-trend text-red"><i class="ph-bold ph-caret-up"></i> 0,3% <span
-                                            class="trend-sub">so với cùng kỳ</span></div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="rr-grid-main">
-                            <!-- Heatmap -->
-                            <div class="card heatmap-card">
-                                <div class="card-title">1. Ma trận nợ xấu theo mức nợ và khoản vay</div>
-                                <div class="heatmap-container">
-                                    <table class="heatmap-table">
-                                        <thead>
-                                            <tr>
-                                                <th>Mức khoản vay</th>
-                                                <th>10+</th>
-                                                <th>90+</th>
-                                                <th>180+</th>
-                                                <th>360+</th>
-                                                <th>>360</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            <tr>
-                                                <td>
-                                                    < 20 triệu</td>
-                                                <td class="bg-green">6,8%</td>
-                                                <td class="bg-green">3,2%</td>
-                                                <td class="bg-green">1,9%</td>
-                                                <td class="bg-green">1,1%</td>
-                                                <td class="bg-green">0,5%</td>
-                                            </tr>
-                                            <tr>
-                                                <td>20-50 triệu</td>
-                                                <td class="bg-yellow">8,1%</td>
-                                                <td class="bg-yellow">4,1%</td>
-                                                <td class="bg-yellow">2,5%</td>
-                                                <td class="bg-yellow">1,4%</td>
-                                                <td class="bg-green">0,6%</td>
-                                            </tr>
-                                            <tr>
-                                                <td>50-100 triệu</td>
-                                                <td class="bg-orange">10,2%</td>
-                                                <td class="bg-orange">5,3%</td>
-                                                <td class="bg-yellow">3,1%</td>
-                                                <td class="bg-yellow">1,7%</td>
-                                                <td class="bg-green">0,8%</td>
-                                            </tr>
-                                            <tr>
-                                                <td>100-150 triệu</td>
-                                                <td class="bg-red">12,6%</td>
-                                                <td class="bg-orange">6,2%</td>
-                                                <td class="bg-orange">3,7%</td>
-                                                <td class="bg-yellow">1,9%</td>
-                                                <td class="bg-green">0,9%</td>
-                                            </tr>
-                                            <tr>
-                                                <td>>150 triệu</td>
-                                                <td class="bg-red">15,4%</td>
-                                                <td class="bg-red">7,3%</td>
-                                                <td class="bg-orange">4,5%</td>
-                                                <td class="bg-yellow">2,2%</td>
-                                                <td class="bg-yellow">1,2%</td>
-                                            </tr>
-                                        </tbody>
-                                    </table>
-                                    <div class="heatmap-legend">
-                                        Mức độ rủi ro:
-                                        <span class="legend-color" style="background:#10b981"></span> Thấp (0-2%)
-                                        <span class="legend-color" style="background:#fcd34d"></span> Trung bình (2-5%)
-                                        <span class="legend-color" style="background:#f97316"></span> Cao (5-10%)
-                                        <span class="legend-color" style="background:#ef4444"></span> Rất cao (>10%)
-                                    </div>
-                                </div>
-                            </div>
-                            <!-- Radar -->
-                            <div class="card">
-                                <div class="card-title">2. Radar 5 nhóm nợ</div>
-                                <div class="chart-container"><canvas
-                                        id="rr-chart-radar"></canvas></div>
-                            </div>
-                            <!-- Donut -->
-                            <div class="card">
-                                <div class="card-title">3. Phân bổ nguyên nhân nợ xấu / trả chậm</div>
-                                <div class="chart-container"><canvas
-                                        id="rr-chart-nguyennhan"></canvas></div>
-                            </div>
-                        </div>
-                        <!-- Row 3: Charts 5 & 4 -->
-                        <div class="rr-middle-charts">
-                            <div class="card">
-                                <div class="card-title flex-between">5. Nợ xấu theo tỉnh thành / chi nhánh
-                                    <div class="toggle-group">
-                                        <button class="toggle-btn active">Tỉnh thành</button>
-                                        <button class="toggle-btn">Chi nhánh</button>
-                                    </div>
-                                </div>
-                                <div class="chart-container"><canvas
-                                        id="rr-chart-noxautinh"></canvas></div>
-                            </div>
-                            <div class="card">
-                                <div class="card-title">4. Xu hướng nợ xấu và thu hồi theo tháng</div>
-                                <div class="chart-container"><canvas id="rr-chart-xuhuong"></canvas>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="rr-grid-bottom">
-                            <div class="card">
-                                <div class="card-title">6. Nợ xấu theo kênh</div>
-                                <div class="chart-container"><canvas
-                                        id="rr-chart-noxaukenh"></canvas></div>
-                            </div>
-                            <div class="card">
-                                <div class="card-title">7. Thu hồi vốn theo bucket nợ</div>
-                                <div class="chart-container"><canvas
-                                        id="rr-chart-thuhoi"></canvas></div>
-                            </div>
-                            <div class="card">
-                                <div class="card-title">8. Tỷ lệ xóa nợ theo tháng</div>
-                                <div class="chart-container"><canvas
-                                        id="rr-chart-xoano"></canvas></div>
-                            </div>
-                        </div>
+            </div>
+    <!-- Tab 2: Hiệu quả kinh doanh (Customer Analytics) -->
+    <div id="tab-hieuqua" class="tab-pane">
+        <header class="tab-header flex-between">
+            <div>
+                <h1>Dashboard Phân tích Khách hàng</h1>
+                <p class="subtitle">Dữ liệu từ Global Superstore</p>
+            </div>
+            <!-- Hàng 0: Global Filter Bar -->
+            <div class="header-filters customer-filters">
+                <div class="filter-group">
+                    <label>Năm</label>
+                    <select id="cust-filter-year">
+                        <option value="All">Tất cả</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Tháng</label>
+                    <select id="cust-filter-month">
+                        <option value="All">Tất cả</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Phân khúc</label>
+                    <select id="cust-filter-segment">
+                        <option value="All">Tất cả</option>
+                        <option value="Consumer">Consumer</option>
+                        <option value="Corporate">Corporate</option>
+                        <option value="Home Office">Home Office</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Thị trường</label>
+                    <select id="cust-filter-market">
+                        <option value="All">Tất cả</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Lợi nhuận</label>
+                    <select id="cust-filter-profit">
+                        <option value="All">Tất cả</option>
+                        <option value="Profitable">Khách mang lãi</option>
+                        <option value="Loss">Khách làm lỗ</option>
+                    </select>
+                </div>
+            </div>
+        </header>
+
+        <div class="tab-body customer-analytics-container">
+            <!-- Hàng 1: Các KPI Cốt Lõi -->
+            <div class="customer-metrics-row">
+                <div class="metric-card">
+                    <div class="metric-icon bg-blue-light"><i class="ph-fill ph-users"></i></div>
+                    <div class="metric-info">
+                        <div class="metric-title">Tổng số khách hàng</div>
+                        <div class="metric-value" id="cust-kpi-total">0</div>
+                        <div class="metric-label">Khách hàng duy nhất</div>
                     </div>
                 </div>
-                <!-- Tab 4: Chân dung khách hàng -->
-                <div id="tab-chandung" class="tab-pane">
-                    <header class="tab-header flex-between">
-                        <div>
-                            <h1>Chân dung khách hàng <span class="badge-live">● LIVE</span></h1>
-                            <p class="subtitle">Phân tích tổng quan hành vi và đặc điểm khách hàng</p>
-                        </div>
-                        <div class="header-right">
-                            <div class="header-filters">
-                                <div class="filter-group">
-                                    <label>Từ ngày</label>
-                                    <input type="date" value="2025-05-01">
-                                </div>
-                                <div class="filter-group">
-                                    <label>Đến ngày</label>
-                                    <input type="date" value="2025-05-19">
-                                </div>
-                            </div>
-                            <div class="header-actions">
-                                <i class="ph-fill ph-bell"></i>
-                                <div class="avatar">AD</div>
-                            </div>
-                        </div>
-                    </header>
-                    <div class="tab-body rt-grid">
-                        <!-- Top Row: Profile & 4 Donuts -->
-                        <div class="cd-top-row">
-                            <!-- Profile Card -->
-                            <div class="profile-card">
-                                <div class="profile-header">Chân dung khách hàng tiêu biểu</div>
-                                <div class="profile-content">
-                                    <!-- Left Stats -->
-                                    <div class="profile-side left">
-                                        <div class="p-stat">
-                                            <i class="ph-fill ph-users text-yellow"></i>
-                                            <div>Tỷ lệ chuyển đổi<br><strong>12%</strong></div>
-                                        </div>
-                                        <div class="p-stat">
-                                            <i class="ph-fill ph-arrows-clockwise text-green"></i>
-                                            <div>Tỷ lệ quay vòng<br><strong>65%</strong></div>
-                                        </div>
-                                        <div class="p-stat">
-                                            <i class="ph-fill ph-coins text-yellow"></i>
-                                            <div>Thu nhập TB<br><strong>520K</strong></div>
-                                        </div>
-                                    </div>
-                                    <!-- Center Icon -->
-                                    <div class="profile-center">
-                                        <div class="user-avatar-main">
-                                            <i class="ph-fill ph-user"></i>
-                                        </div>
-                                    </div>
-                                    <!-- Right Stats -->
-                                    <div class="profile-side right">
-                                        <div class="p-stat">
-                                            <i class="ph-fill ph-gauge text-green"></i>
-                                            <div>Credit score<br><strong>680</strong></div>
-                                        </div>
-                                        <div class="p-stat">
-                                            <i class="ph-fill ph-shield-warning text-orange"></i>
-                                            <div>DPI<br><strong>48%</strong></div>
-                                        </div>
-                                        <div class="p-stat">
-                                            <i class="ph-fill ph-user-circle text-green"></i>
-                                            <div>Độ tuổi TB<br><strong>31</strong></div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <!-- 4 Donuts -->
-                            <div class="card">
-                                <div class="card-title">Phân bổ khách hàng theo kênh bán hàng</div>
-                                <div class="chart-container"><canvas id="cd-chart-kenh"></canvas></div>
-                                <div class="legend-wrapper-fixed">
-                                    <div class="legend-list-grid" id="legend-kenh"></div>
-                                </div>
-                            </div>
-                            <div class="card">
-                                <div class="card-title">Phân bổ khách hàng theo giới tính</div>
-                                <div class="chart-container"><canvas id="cd-chart-gioitinh"></canvas></div>
-                                <div class="legend-wrapper-fixed">
-                                    <div class="legend-list-grid" id="legend-gioitinh"></div>
-                                </div>
-                            </div>
-                            <div class="card">
-                                <div class="card-title">Phân bổ khách hàng theo khu vực</div>
-                                <div class="chart-container"><canvas id="cd-chart-khuvuc"></canvas></div>
-                                <div class="legend-wrapper-fixed">
-                                    <div class="legend-list-grid" id="legend-khuvuc"></div>
-                                </div>
-                            </div>
-                            <div class="card">
-                                <div class="card-title">Phân bổ tình trạng hồ sơ khách hàng</div>
-                                <div class="chart-container"><canvas id="cd-chart-tinhtrang"></canvas></div>
-                                <div class="legend-wrapper-fixed">
-                                    <div class="legend-list-grid" id="legend-tinhtrang"></div>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- Middle Row: 3 Charts (Chart 7 expanded) -->
-                        <div class="cd-middle-row">
-                            <div class="card">
-                                <div class="card-title">5. Phân bổ theo độ tuổi</div>
-                                <div class="chart-container"><canvas
-                                        id="cd-chart-dotuoi"></canvas></div>
-                            </div>
-                            <div class="card">
-                                <div class="card-title">6. Phân bổ theo nghề nghiệp</div>
-                                <div class="chart-container"><canvas
-                                        id="cd-chart-nghenghiep"></canvas></div>
-                            </div>
-                            <div class="card">
-                                <div class="card-title">7. Xu hướng khách hàng mới</div>
-                                <div class="chart-container"><canvas
-                                        id="cd-chart-xuhuong"></canvas></div>
-                            </div>
-                        </div>
-                        <!-- Bottom Row: Table & Chart 8 -->
-                        <div class="cd-bottom-row">
-                            <!-- Left: Top 10 Table (Scrollable) -->
-                            <div class="card table-card">
-                                <div class="card-title">Top 10 tỉnh/thành có nhiều khách hàng</div>
-                                <div class="table-scroll-container">
-                                    <table class="top-table">
-                                        <thead>
-                                            <tr>
-                                                <th>#</th>
-                                                <th>Tỉnh thành</th>
-                                                <th>Khách hàng</th>
-                                                <th>Tỷ lệ</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            <tr><td>1</td><td>Hà Nội</td><td>368.227</td><td>12,8%</td></tr>
-                                            <tr><td>2</td><td>TP. Hồ Chí Minh</td><td>254.632</td><td>8,8%</td></tr>
-                                            <tr><td>3</td><td>Đà Nẵng</td><td>148.563</td><td>5,5%</td></tr>
-                                            <tr><td>4</td><td>Bình Dương</td><td>124.250</td><td>4,2%</td></tr>
-                                            <tr><td>5</td><td>Hải Phòng</td><td>114.402</td><td>4,0%</td></tr>
-                                            <tr><td>6</td><td>Đồng Nai</td><td>92.115</td><td>3,2%</td></tr>
-                                            <tr><td>7</td><td>Cần Thơ</td><td>85.420</td><td>2,9%</td></tr>
-                                            <tr><td>8</td><td>Quảng Ninh</td><td>76.330</td><td>2,4%</td></tr>
-                                            <tr><td>9</td><td>Thanh Hóa</td><td>72.150</td><td>2,1%</td></tr>
-                                            <tr><td>10</td><td>Nghệ An</td><td>68.940</td><td>1,9%</td></tr>
-                                            <tr><td>11</td><td>Bắc Ninh</td><td>54.200</td><td>1,5%</td></tr>
-                                            <tr><td>12</td><td>Hải Dương</td><td>48.100</td><td>1,2%</td></tr>
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </div>
-                            <!-- Right: Chart 8 moved from Row 2 -->
-                            <div class="card">
-                                <div class="card-title">8. Phân bổ theo mức khoản vay</div>
-                                <div class="chart-container"><canvas
-                                        id="cd-chart-mucvay"></canvas></div>
-                            </div>
-                        </div>
+                <div class="metric-card">
+                    <div class="metric-icon bg-emerald-light"><i class="ph-fill ph-shopping-cart"></i></div>
+                    <div class="metric-info">
+                        <div class="metric-title">AOV (Giá trị đơn TB)</div>
+                        <div class="metric-value" id="cust-kpi-aov">$0</div>
+                        <div class="metric-label">Mỗi đơn hàng</div>
                     </div>
                 </div>
-        </main>
+                <div class="metric-card">
+                    <div class="metric-icon bg-purple-light"><i class="ph-fill ph-currency-dollar"></i></div>
+                    <div class="metric-info">
+                        <div class="metric-title">ARPU (Doanh thu TB/KH)</div>
+                        <div class="metric-value" id="cust-kpi-arpu">$0</div>
+                        <div class="metric-label">Trên mỗi người</div>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon bg-orange-light"><i class="ph-fill ph-arrows-clockwise"></i></div>
+                    <div class="metric-info">
+                        <div class="metric-title">Khách hàng tái mua</div>
+                        <div class="metric-value" id="cust-kpi-repeat">0</div>
+                        <div class="metric-label">Có > 1 đơn hàng</div>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon bg-teal-light"><i class="ph-fill ph-trend-up"></i></div>
+                    <div class="metric-info">
+                        <div class="metric-title">Tỷ lệ khách sinh lời</div>
+                        <div class="metric-value" id="cust-kpi-profit-rate">0%</div>
+                        <div class="metric-label">Biên lợi nhuận dương</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hàng 2: Phân khúc & Địa lý -->
+            <div class="customer-grid-row row-2">
+                <div class="card chart-card flex-40">
+                    <div class="card-title">Doanh thu theo Phân khúc</div>
+                    <div class="chart-container" id="cust-chart-segment"></div>
+                </div>
+                <div class="card chart-card flex-60">
+                    <div class="card-title">Top 10 Quốc gia sinh lời</div>
+                    <div class="chart-container" id="cust-chart-geo"></div>
+                </div>
+            </div>
+
+            <!-- Hàng 3: Ma trận hành vi -->
+            <div class="customer-grid-row row-3">
+                <div class="card chart-card flex-60">
+                    <div class="card-title">Ma trận Doanh thu vs Lợi nhuận (Customer CLV)</div>
+                    <div class="chart-container" id="cust-chart-scatter"></div>
+                </div>
+                <div class="card chart-card flex-40">
+                    <div class="card-title">Phân bổ Tần suất mua hàng</div>
+                    <div class="chart-container" id="cust-chart-freq"></div>
+                </div>
+            </div>
+
+            <!-- Hàng 4: Bảng hành động -->
+            <div class="customer-grid-row row-4">
+                <div class="card table-card flex-50 vip-table-card">
+                    <div class="card-title flex-between text-emerald">
+                        <span><i class="ph-fill ph-crown"></i> Top 10 Khách Hàng VIP</span>
+                        <button class="expand-table-btn" title="Phóng to bảng"><i class="ph ph-arrows-out"></i></button>
+                    </div>
+                    <div class="table-container">
+                        <table class="action-table" id="cust-table-vip">
+                            <thead>
+                                <tr>
+                                    <th>Tên khách hàng</th>
+                                    <th>Quốc gia</th>
+                                    <th>Đơn</th>
+                                    <th>Doanh thu</th>
+                                    <th>Lợi nhuận</th>
+                                    <th>Biên LN</th>
+                                </tr>
+                            </thead>
+                            <tbody id="cust-table-vip-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="card table-card flex-50 risk-table-card">
+                    <div class="card-title flex-between text-rose">
+                        <span><i class="ph-fill ph-warning-octagon"></i> Top 10 Khách Hàng Rủi Ro</span>
+                        <button class="expand-table-btn" title="Phóng to bảng"><i class="ph ph-arrows-out"></i></button>
+                    </div>
+                    <div class="table-container">
+                        <table class="action-table" id="cust-table-risk">
+                            <thead>
+                                <tr>
+                                    <th>Tên khách hàng</th>
+                                    <th>Trả hàng</th>
+                                    <th>Lỗ (USD)</th>
+                                    <th>G/giá TB</th>
+                                </tr>
+                            </thead>
+                            <tbody id="cust-table-risk-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Tab 3: Phân tích Thị trường -->
+    <div id="tab-ruiro" class="tab-pane">
+        <header class="tab-header sticky-header flex-between">
+            <div>
+                <h1>Dashboard Phân tích Thị trường</h1>
+                <p class="subtitle">Dữ liệu từ Global Superstore</p>
+            </div>
+            <!-- Hàng 0: Global Filter Bar -->
+            <div class="header-filters market-filters">
+                <div class="filter-group">
+                    <label>Năm</label>
+                    <select id="mkt-filter-year">
+                        <option value="All">Tất cả</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Tháng</label>
+                    <select id="mkt-filter-month">
+                        <option value="All">Tất cả</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Thị trường</label>
+                    <select id="mkt-filter-market">
+                        <option value="All">Tất cả</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Vận chuyển</label>
+                    <select id="mkt-filter-shipmode">
+                        <option value="All">Tất cả</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Danh mục</label>
+                    <select id="mkt-filter-category">
+                        <option value="All">Tất cả</option>
+                    </select>
+                </div>
+            </div>
+        </header>
+        <div class="tab-body market-analytics-container">
+            <!-- Hàng 1: Các Thẻ KPI Vĩ Mô -->
+            <div class="market-metrics-row">
+                <div class="metric-card">
+                    <div class="metric-icon bg-blue-light"><i class="ph-fill ph-globe"></i></div>
+                    <div class="metric-info">
+                        <div class="metric-title">Độ Phủ Thị Trường</div>
+                        <div class="metric-value" id="mkt-kpi-reach">0</div>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon bg-emerald-light"><i class="ph-fill ph-money"></i></div>
+                    <div class="metric-info">
+                        <div class="metric-title">Doanh Thu Toàn Cầu</div>
+                        <div class="metric-value" id="mkt-kpi-sales">$0</div>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon bg-purple-light"><i class="ph-fill ph-crown"></i></div>
+                    <div class="metric-info">
+                        <div class="metric-title">Thị Trường Dẫn Đầu</div>
+                        <div class="metric-value" id="mkt-kpi-top">N/A</div>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon bg-orange-light"><i class="ph-fill ph-truck"></i></div>
+                    <div class="metric-info">
+                        <div class="metric-title">Phí Vận Chuyển</div>
+                        <div class="metric-value" id="mkt-kpi-shipcost">$0</div>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon bg-rose-light"><i class="ph-fill ph-percent"></i></div>
+                    <div class="metric-info">
+                        <div class="metric-title">Tỷ Lệ Chi Phí Ship</div>
+                        <div class="metric-value" id="mkt-kpi-shipratio">0%</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hàng 2: Bức Tranh Toàn Cầu & Phân Tích Chi Tiết -->
+            <div class="market-grid-row row-2" style="flex: 2;">
+                <div class="card chart-card flex-60">
+                    <div class="card-title">Hiệu Suất Quốc Gia (Chi phí ship vs. Biên LN)</div>
+                    <div class="chart-container" id="mkt-chart-scatter"></div>
+                </div>
+                <div class="flex-40" style="display: flex; flex-direction: column; gap: 8px;">
+                    <div class="card chart-card" style="flex: 1;">
+                        <div class="card-header-with-tabs">
+                            <div class="card-title">Phân tích Chi tiết Quốc gia</div>
+                            <div class="card-tabs" id="mkt-analysis-tabs">
+                                <button class="tab-btn active" data-type="profit">Lợi nhuận</button>
+                                <button class="tab-btn" data-type="sales">Doanh thu</button>
+                            </div>
+                        </div>
+                        <div class="chart-container" id="mkt-chart-region"></div>
+                    </div>
+                    <div class="card chart-card" style="flex: 1;">
+                        <div class="card-title">Phân bổ Hình thức Vận chuyển</div>
+                        <div class="chart-container" id="mkt-chart-donut"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hàng 4: Bảng Chi Tiết Mỏ Vàng & Vùng Lầy -->
+            <div class="market-grid-row row-4">
+                <div class="card table-card flex-50 vip-table-card">
+                    <div class="card-title flex-between text-emerald">
+                        <span><i class="ph-fill ph-sparkles"></i> Bảng "Mỏ Vàng" - Top 10 Thành phố/Bang tiềm năng</span>
+                        <button class="expand-table-btn" title="Phóng to bảng"><i class="ph ph-arrows-out"></i></button>
+                    </div>
+                    <div class="table-container">
+                        <table class="action-table" id="mkt-table-gold">
+                            <thead>
+                                <tr>
+                                    <th>Thành phố / Bang</th>
+                                    <th>Quốc gia</th>
+                                    <th>Doanh thu</th>
+                                    <th>Lợi nhuận</th>
+                                    <th>Tỷ lệ trả (%)</th>
+                                </tr>
+                            </thead>
+                            <tbody id="mkt-table-gold-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="card table-card flex-50 risk-table-card">
+                    <div class="card-title flex-between text-rose">
+                        <span><i class="ph-fill ph-warning-octagon"></i> Bảng "Vùng Lầy" - Top 10 Thành phố/Bang lỗ nhất</span>
+                        <button class="expand-table-btn" title="Phóng to bảng"><i class="ph ph-arrows-out"></i></button>
+                    </div>
+                    <div class="table-container">
+                        <table class="action-table" id="mkt-table-swamp">
+                            <thead>
+                                <tr>
+                                    <th>Thành phố / Bang</th>
+                                    <th>Quốc gia</th>
+                                    <th>Lỗ (USD)</th>
+                                    <th>Tổng phí ship</th>
+                                    <th>Lãi / Đơn</th>
+                                </tr>
+                            </thead>
+                            <tbody id="mkt-table-swamp-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Tab 4: Phân tích Vận hành -->
+    <div id="tab-chandung" class="tab-pane">
+        <header class="tab-header sticky-header flex-between">
+            <div>
+                <h1>Dashboard Quản lý P&L & Vận Hành</h1>
+                <p class="subtitle">Dữ liệu từ Global Superstore</p>
+            </div>
+            <!-- Hàng 0: Global Filter Bar -->
+            <div class="header-filters operations-filters">
+                <div class="filter-group">
+                    <label>Năm</label>
+                    <select id="op-filter-year">
+                        <option value="All">Tất cả</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Tháng</label>
+                    <select id="op-filter-month">
+                        <option value="All">Tất cả</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Vùng</label>
+                    <select id="op-filter-region">
+                        <option value="All">Tất cả</option>
+                    </select>
+                </div>
+            </div>
+        </header>
+
+        <div class="tab-body operations-analytics-container">
+            <!-- HÀNG 1: 6 THẺ KPI (Grid 6 cột) -->
+            <div class="op-grid-6">
+                <div class="op-metric-card primary">
+                    <div class="op-metric-header">
+                        <div class="op-metric-title">Tổng Doanh Thu</div>
+                        <div class="op-metric-icon"><i class="ph-fill ph-money"></i></div>
+                    </div>
+                    <div class="op-metric-value" id="op-kpi-sales">$0</div>
+                    <div class="op-metric-label">Sum Sales</div>
+                </div>
+                <div class="op-metric-card orange">
+                    <div class="op-metric-header">
+                        <div class="op-metric-title">Tổng Chi Phí</div>
+                        <div class="op-metric-icon"><i class="ph-fill ph-trend-down"></i></div>
+                    </div>
+                    <div class="op-metric-value" id="op-kpi-cost">$0</div>
+                    <div class="op-metric-label">Sales - Profit</div>
+                </div>
+                <div class="op-metric-card success">
+                    <div class="op-metric-header">
+                        <div class="op-metric-title">Tổng Lợi Nhuận</div>
+                        <div class="op-metric-icon"><i class="ph-fill ph-trend-up"></i></div>
+                    </div>
+                    <div class="op-metric-value" id="op-kpi-profit">$0</div>
+                    <div class="op-metric-label">Net Profit</div>
+                </div>
+                <div class="op-metric-card purple">
+                    <div class="op-metric-header">
+                        <div class="op-metric-title">Biên Lợi Nhuận</div>
+                        <div class="op-metric-icon"><i class="ph-fill ph-percent"></i></div>
+                    </div>
+                    <div class="op-metric-value" id="op-kpi-margin">0%</div>
+                    <div class="op-metric-label">Profit / Sales * 100</div>
+                </div>
+                <div class="op-metric-card primary">
+                    <div class="op-metric-header">
+                        <div class="op-metric-title">Tổng Đơn Hàng</div>
+                        <div class="op-metric-icon"><i class="ph-fill ph-shopping-cart"></i></div>
+                    </div>
+                    <div class="op-metric-value" id="op-kpi-orders">0</div>
+                    <div class="op-metric-label">Unique Orders</div>
+                </div>
+                <div class="op-metric-card warning">
+                    <div class="op-metric-header">
+                        <div class="op-metric-title">Thời Gian Giao TB</div>
+                        <div class="op-metric-icon"><i class="ph-fill ph-clock"></i></div>
+                    </div>
+                    <div class="op-metric-value" id="op-kpi-shipping">0</div>
+                    <div class="op-metric-label">Ngày / Đơn</div>
+                </div>
+            </div>
+
+            <!-- HÀNG 2: XU HƯỚNG & TRẠNG THÁI (Grid 2 cột) -->
+            <div class="op-grid-2">
+                <!-- Chart 2.1: Bức tranh Tài chính (Combo Chart) -->
+                <div class="card chart-card">
+                    <div class="card-title">Bức tranh Tài chính</div>
+                    <div class="chart-container" id="op-chart-finance-trend"></div>
+                </div>
+                <!-- Chart 2.2: Xu hướng Vận hành (Combo Chart) -->
+                <div class="card chart-card">
+                    <div class="card-title">Xu hướng Vận hành</div>
+                    <div class="chart-container" id="op-chart-ops-trend"></div>
+                </div>
+            </div>
+
+            <!-- HÀNG 3: CHI PHÍ & RỦI RO (Grid 3 cột) -->
+            <div class="op-grid-3">
+                <!-- Chart 3.1: Phân bổ Hình thức Giao (Donut) -->
+                <div class="card chart-card">
+                    <div class="card-title text-center">Phân bổ Hình thức Giao</div>
+                    <div class="chart-container" id="op-chart-shipmode"></div>
+                </div>
+                <!-- Chart 3.2: Top 7 Danh mục Tốn phí Ship nhất -->
+                <div class="card chart-card">
+                    <div class="card-title">Top 7 Danh mục Tốn phí Ship nhất</div>
+                    <div class="chart-container" id="op-chart-top-ship"></div>
+                </div>
+                <!-- Chart 3.3: Hiệu suất theo Phân khúc -->
+                <div class="card chart-card">
+                    <div class="card-title">Hiệu suất theo Phân khúc</div>
+                    <div class="chart-container" id="op-chart-segment-perf"></div>
+                </div>
+            </div>
+
+            <!-- HÀNG 4: BẢNG DỮ LIỆU CẢNH BÁO (Grid 2 cột) -->
+            <div class="op-grid-2">
+                <div class="card table-card risk-table-card">
+                    <div class="card-title flex-between text-rose">
+                        <span><i class="ph-fill ph-warning-octagon"></i> Đơn Hàng Lỗ Nặng Nhất</span>
+                        <button class="expand-table-btn" title="Phóng to bảng"><i class="ph ph-arrows-out"></i></button>
+                    </div>
+                    <div class="table-container">
+                        <table class="action-table" id="op-table-worst-orders">
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Tên Khách Hàng</th>
+                                    <th>Doanh Thu</th>
+                                    <th>Phí Ship</th>
+                                    <th>Lợi Nhuận</th>
+                                </tr>
+                            </thead>
+                            <tbody id="op-table-worst-orders-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="card table-card risk-table-card">
+                    <div class="card-title flex-between text-rose">
+                        <span><i class="ph-fill ph-warning"></i> Sản Phẩm Gây Thất Thoát Dòng Tiền</span>
+                        <button class="expand-table-btn" title="Phóng to bảng"><i class="ph ph-arrows-out"></i></button>
+                    </div>
+                    <div class="table-container">
+                        <table class="action-table" id="op-table-worst-products">
+                            <thead>
+                                <tr>
+                                    <th>Sản Phẩm</th>
+                                    <th>Doanh Thu</th>
+                                    <th>Chi Phí</th>
+                                    <th>Lợi Nhuận</th>
+                                </tr>
+                            </thead>
+                            <tbody id="op-table-worst-products-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </main>
     </div>
 
+    <!-- Table Modal -->
+    <div id="table-modal" class="modal-overlay">
+        <div class="modal-content table-modal-content">
+            <div class="modal-header">
+                <h2 id="table-modal-title">Chi tiết Bảng</h2>
+                <div class="modal-controls">
+                    <div class="modal-search">
+                        <i class="ph ph-magnifying-glass"></i>
+                        <input type="text" id="modal-table-search" placeholder="Tìm kiếm trong bảng...">
+                    </div>
+                    <button class="modal-close-btn" id="table-modal-close"><i class="ph ph-x"></i></button>
+                </div>
+            </div>
+            <div class="modal-body" id="table-modal-body">
+                <!-- Table will be moved here -->
+            </div>
+            <div class="modal-footer" id="table-modal-footer">
+                <div class="pagination-info">Hiển thị <span id="pagination-range">0-0</span> trong <span id="pagination-total">0</span> dòng</div>
+                <div class="pagination-controls" id="pagination-btns">
+                    <!-- Pagination buttons will be generated here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="data/cleaned_data_json.js"></script>
     <script src="script.js"></script>
 </body>
 
